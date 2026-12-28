@@ -1,0 +1,28 @@
+{
+  "title": "The complex strong Atiyah conjecture for graphs of locally indicable groups with arbitrary injective edge maps",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "description": "<p>Let G be the fundamental group of a graph of locally indicable groups with arbitrary injective edge maps. We prove that every finite rectangular matrix over the complex group algebra of G has integral von Neumann rank. The proof combines a rank minimum on the Bass–Serre tree with a compatibility theorem for induction from arbitrary subgroups of locally indicable groups. It applies to Higman’s four-generator group H₄ and recovers the known characteristic-zero zero-divisor conclusion for this class.</p>",
+  "keywords": [
+    "complex strong Atiyah conjecture",
+    "Kaplansky zero-divisor conjecture",
+    "locally indicable groups",
+    "graphs of groups",
+    "von Neumann rank",
+    "Bass–Serre theory",
+    "Higman group"
+  ],
+  "language": "eng"
+}

@@ -1,0 +1,1342 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.80in,centering,
+            headheight=14pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{microtype,fancyhdr}
+\usepackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={The complex strong Atiyah conjecture for graphs of locally indicable groups with arbitrary injective edge maps},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Von Neumann ranks and Kaplansky's zero-divisor conjecture in characteristic zero},
+  pdfkeywords={strong Atiyah conjecture, locally indicable groups, Bass-Serre theory, Higman group, zero divisors}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[CE]{\small\scshape Qian Peng and Peiwei Wu}
+\fancyhead[CO]{\small\scshape The strong Atiyah conjecture for graphs of groups}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setcounter{secnumdepth}{2}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathcal N}
+\newcommand{\U}{\mathcal U}
+\newcommand{\D}{\mathcal D}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\up}{^{\uparrow}}
+\newcommand{\vk}[1]{\dim_{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+
+\title{\vspace{-1.6em}\LARGE
+  The complex strong Atiyah conjecture for\\
+  graphs of locally indicable groups with\\
+  arbitrary injective edge maps}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}
+  \and Peiwei Wu}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(G\) be the fundamental group of a graph of locally indicable groups.
+We prove that every finite rectangular matrix over \(\C[G]\) has integral
+von Neumann rank. The edge maps may be arbitrary injections. We express
+the rank as a minimum over subspaces attached to the edges of the
+graph. The key step is to choose rational subspaces in a way that
+commutes with induction from every subgroup of a locally indicable
+group. For this we adjoin abelian coordinates indexed by cosets and
+descend a finite denominator in a skew Laurent series ring. The
+resulting formula uses only dimensions over the vertex and edge
+division rings. It proves the complex strong Atiyah conjecture for
+Higman's four-generator group \(H_4\) and recovers Kaplansky's
+zero-divisor conjecture in characteristic zero for the entire class.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For a matrix \(M\in M_{r,s}(\C[G])\), let \(r_G(M)\) be the von Neumann
+dimension of the closure of the image of left convolution
+\(\ell^2(G)^s\to\ell^2(G)^r\). We use the ordinary matrix trace over the
+group trace, so \(r_G(I_s)=s\). For a torsion-free group, the complex
+strong Atiyah conjecture asserts that these ranks are integers. This
+form of the question about \(L^2\)-dimensions goes back to
+Atiyah~\cite{Atiyah} and the division-ring approach of
+Linnell~\cite{Linnell}.
+
+A group is \emph{locally indicable} if each nontrivial finitely generated
+subgroup maps onto \(\Z\). Such groups are torsion-free. All groups in
+this paper are discrete.
+
+\begin{theorem}[Complex strong Atiyah conjecture]\label{thm:main}
+Let \(\mathcal G\) be a connected graph of groups with locally indicable
+vertex groups and arbitrary injective edge maps. Put \(G=\pi_1(\mathcal G)\).
+Then \(G\) is torsion-free and
+\[
+   r_G(M)\in\Z \qquad\text{for all } M\in M_{r,s}(\C[G]),\quad r,s<\infty .
+\]
+Equivalently, every such matrix has kernel of integral von Neumann
+dimension.
+\end{theorem}
+
+There is no finiteness assumption on the graph or on the valences of
+its Bass--Serre tree. An edge group need not be finitely generated,
+normal, separable or of finite index in either adjacent vertex group.
+
+\begin{corollary}[Kaplansky's zero-divisor conjecture in characteristic zero]
+\label{cor:scalar}
+For \(G\) as in Theorem~\ref{thm:main}, every nonzero element of
+\(\C[G]\) acts injectively on \(\ell^2(G)\). For every field \(k\) of
+characteristic zero, \(k[G]\) has no nonzero zero divisors.
+\end{corollary}
+
+\begin{proof}
+A nonzero scalar convolution has positive rank since it is nonzero on
+\(\delta_1\). Its rank is at most one, hence is one by
+Theorem~\ref{thm:main}. Faithfulness of the trace forces its kernel
+projection to vanish. A nonzero right factor in \(\C[G]\) would give
+a nonzero finitely supported vector in that kernel if the product were
+zero. For a proposed zero product over \(k\), the finitely many
+coefficients of both factors generate a finitely generated field over
+\(\Q\). This field embeds in \(\C\) by sending a transcendence basis
+to algebraically independent complex numbers and extending over the
+finite algebraic part. The embedding preserves both nonzero factors.
+\end{proof}
+
+\begin{corollary}[Higman's group]\label{cor:higman}
+Theorem~\ref{thm:main} and Corollary~\ref{cor:scalar} apply to
+\[
+ H_4=\langle a,b,c,d \mid aba^{-1}=b^2,\ bcb^{-1}=c^2,\
+             cdc^{-1}=d^2,\ dad^{-1}=a^2\rangle .
+\]
+\end{corollary}
+
+The amalgam in this example has locally indicable vertices and
+trivial abelianization. Section~\ref{sec:higman} verifies
+the splitting, explains the infinite indices on both sides and computes
+the rank of a family of matrices over \(\C[H_4]\).
+
+\subsection{Relation to earlier results}
+
+Linnell~\cite{Linnell} (1993) proved the bounded-torsion theorem for
+his class \(\mathcal C\), generated from free groups by directed unions
+and extensions with elementary amenable quotient. Jaikin-Zapirain and
+L\'opez-\'Alvarez~\cite[Theorem~1.1]{JL} (2020) proved the complex
+strong Atiyah conjecture for locally indicable groups. This settles
+each vertex individually. A group acting on a tree with such vertex
+stabilizers can fail to be locally indicable, as \(H_4\) illustrates.
+
+The distinction between an abstract division ring and the ring of
+affiliated operators is essential here. Fisher and S\'anchez-Peralta
+\cite[Corollaries~3.11 and 3.12]{FS} already give a division-ring
+embedding for the group algebra in the present characteristic-zero
+setting, in conjunction with the vertex theorem of~\cite{JL}. In
+particular the algebraic domain conclusion of
+Corollary~\ref{cor:scalar} was known for this class. For \(H_4\) see
+also \cite[Proposition~3.14]{FS} and the left orderability result of
+Rivas and Triestino~\cite{RT}. Fisher, Gardam and S\'anchez-Peralta
+\cite[Theorems~1.2 and 1.6]{FGS} (2026) obtain division-ring embeddings
+and stable finiteness for Higman's group algebras. Their combination
+theorems for Hughes-free embeddings involve retractions or injectivity
+into the vertex abelianizations. An embedding into an abstract division
+ring alone does not identify the resulting matrix rank with \(r_G\).
+Our conclusion concerns this specific analytic rank.
+
+S\'anchez-Peralta~\cite[Theorem~1.1]{SP} (2025) proved a combination
+theorem for finite edge groups under countability and bounded torsion
+hypotheses. Mghirbi and Douglas~\cite{MD} (2026) treat edge inclusions
+of finite index at both ends, allowing discrete vertex rank groups.
+Their projection minimum, greatest maximizing module and comparison
+argument are direct antecedents of our method. A related paper of
+Wu and Peng~\cite{WP} treats ordered amenable quotients and a tree
+formula with one joint input space per edge. We give the tree formula
+and the maximization argument in full below. The issue addressed here
+is compatibility with \emph{every} subgroup inclusion in a locally
+indicable vertex.
+
+Bunina, Miasnikov and Muliarchyk~\cite{BMM} (2026) treat torsion-free
+subgroups of word-hyperbolic groups. That hypothesis misses \(H_4\).
+Its generator \(a\) has infinite order and is conjugate to \(a^2\).
+In a word-hyperbolic group an infinite-order element has positive
+stable word length~\cite[Chapter~III.\(\Gamma\)]{BH}, which is invariant
+under conjugacy and doubles on squaring.
+
+We make no claim about the unit or idempotent conjectures, about
+positive characteristic, or about unrestricted torsion-free groups.
+We cite the preprints for context and attribution only. All arguments
+we need from them are proved here.
+
+\subsection{The compatibility problem}
+
+An input shared by the two ends of an edge contributes to two local
+images. Restricting that input to a subspace incurs a single loss of
+dimension. On the covering tree one can choose subspaces for which
+this accounting is exact. To deduce integrality we must replace the
+analytic subspace at each edge by a subspace over its division ring
+without increasing the total cost.
+
+Section~\ref{sec:round} chooses a rational subspace by maximizing
+overlap minus a multiple of dimension. Section~\ref{sec:tree} reduces
+the theorem to showing that the same choice is made on the edge and
+in each adjacent vertex. For an arbitrary inclusion \(H\le B\), we
+enlarge \(B\) by a free abelian group indexed by copies of \(B/H\).
+Symmetry forces the selected projection to have Fourier support in
+\(H\). The main difficulty is to show that its entries are rational
+\emph{over \(H\)}. Sections~\ref{sec:sym}--\ref{sec:descent} resolve
+this by a descent on expressions. The final step replaces a denominator
+over a larger division ring by one over a smaller ring, preserving
+infinitely many coefficient equations at once.
+
+\section{Ranks and rational subspaces}\label{sec:rank}
+
+Let \(\N(B)\) be the commutant of the right translations on
+\(\ell^2(B)\), with trace
+\(\tau_B(T)=\langle T\delta_1,\delta_1\rangle\).
+Write \(\U(B)\) for its ring of affiliated operators. We recall the
+dimension calculus we use from L\"uck~\cite[Chapters~1 and~8]{Luck}.
+Columns are right modules, and matrices act on the left.
+
+A projection \(p\in M_m(\N(B))\) represents both the closed invariant
+space \(p\ell^2(B)^m\) and the module \(p\U(B)^m\). Both have dimension
+\(\vk B p=\sum_i\tau_B(p_{ii})\). We identify them via their common
+projection when taking intersections or joins. A matrix \(X\) over
+\(\U(B)\) has a generalized inverse obtained by inverting the positive
+part on its support in the polar decomposition. Its module image is
+therefore the entire module given by its range projection. We denote
+the dimension of this image by \(r_B(X)\). In the Hilbert space
+description we take the closure of the image of a bounded matrix.
+
+Rank-nullity holds, and a full-rank square matrix is invertible over
+\(\U(B)\). Applying rank-nullity to addition on two summands gives
+\[
+ \dim(S+T)+\dim(S\cap T)=\dim S+\dim T .
+\]
+We omit the group subscript when it is clear from the context.
+Nested projection modules of equal dimension coincide. Rank cannot
+increase under composition, and \(\lvert r_B(X)-r_B(Y)\rvert\le
+r_B(X-Y)\).
+
+\subsection{Induction and support}
+
+For \(H\le B\), induction \(p\mapsto p\up\) acts by copies on the
+right cosets \(Hg\). It preserves trace, kernel and range projections,
+intersections and joins. The support calculus extends the inclusion
+to affiliated operators and reflects invertibility of square matrices.
+For a bounded convolution \(x\) write
+\(\supp x=\supp(x\delta_1)\). Then \(x\in\N(H)\) exactly when
+\(\supp x\subset H\), by restriction to the identity coset and right
+translation.
+
+For \(x\in\U(B)\) use its bounded transform
+\[
+  b(x)=x(1+x^*x)^{-1/2}.
+\]
+Functional calculus recovers \(x=b(x)(1-b(x)^*b(x))^{-1/2}\).
+Consequently \(x\in\U(H)\) exactly when \(b(x)\in\N(H)\), and
+\(\U(H)\cap\U(J)=\U(H\cap J)\) for subgroups of a common group.
+For group elements \(g,h\) we have \(b(gxh)=g b(x)h\). Group
+automorphisms also commute with \(b\).
+
+We will sometimes clear finitely many affiliated coefficients \(c_i\)
+on the right. The element \(d=(1+\sum_i c_i^*c_i)^{-1/2}\) is bounded,
+is invertible in the affiliated ring and satisfies
+\((c_i d)^*(c_i d)\le 1\). Thus all \(c_i d\) are bounded. Taking
+adjoints gives left clearing. In particular, if \(g_iH\) are distinct
+and \(c_i\in\U(H)\), then \(\sum_i g_i c_i=0\) forces all \(c_i=0\).
+After right clearing this follows from disjoint Fourier supports.
+
+\subsection{The division closure}
+
+Say that \(B\) has \emph{integral ranks} if every finite matrix over
+\(\C[B]\) has integral rank. This property passes to subgroups by
+induction. Denote by \(\D(B)\) the division closure of \(\C[B]\)
+in \(\U(B)\), that is, the values of finite expressions using sums,
+products and inversions of elements invertible in \(\U(B)\).
+
+\begin{lemma}\label{lem:division}
+The group \(B\) has integral ranks if and only if \(\D(B)\) is a
+division ring. In this case affiliated rank on matrices over \(\D(B)\)
+equals their rank over this division ring.
+\end{lemma}
+
+\begin{proof}
+We record a linearization that also works over other coefficient
+rings. A matrix \(X\) of rational expressions has a representation
+\(X=UA^{-1}V\), with \(U,A,V\) over the starting ring and \(A\)
+square and invertible at the given evaluation. Start with \(A=I\).
+For addition use the block sum of the two denominators, concatenate
+the rows of blocks \(U_i\) and stack the \(V_i\). For multiplication
+use denominator
+\(\left(\begin{smallmatrix}A_1&-V_1U_2\\0&A_2\end{smallmatrix}\right)\)
+and outside matrices \([U_1\ 0]\) and
+\(\left(\begin{smallmatrix}0\\V_2\end{smallmatrix}\right)\).
+For inversion take the upper left block of the inverse of
+\begin{equation}\label{eq:schur}
+ S=\begin{pmatrix}0&U\\-V&A\end{pmatrix},
+ \qquad r_B(S)=\operatorname{size}(A)+r_B(X).
+\end{equation}
+Both assertions follow by eliminating \(A\). Coordinate inclusions
+and projections assemble separate entries. The construction works
+simultaneously at any evaluations where all specified inverses exist.
+
+If \(B\) has integral ranks, \eqref{eq:schur} gives integer rank for
+each scalar expression over \(\C[B]\). A nonzero value has rank one,
+hence its inverse exists and belongs to \(\D(B)\). Conversely, over
+a division ring Gaussian elimination reduces a matrix to an identity
+block and zeros. The operations remain invertible in the affiliated
+ring, proving both claims.
+\end{proof}
+
+When \(B\) has integral ranks, \(\D(B)\) is closed under adjoints
+by the expression rules and contains the induced \(\D(H)\) for
+every \(H\le B\). A subspace of width \(m\) is called \emph{rational
+over \(B\)} if it is the image in \(\U(B)^m\) of a matrix over
+\(\D(B)\). Rationality imposes no restriction on the complex scalars.
+Elimination over \(\D(B)\) shows that dimensions are integers and that
+sums, intersections, images and inverse images under rational maps
+remain rational. Indeed the row and column operations giving the
+solution spaces still apply after extending scalars to \(\U(B)\).
+
+A subspace is rational if and only if its orthogonal projection has
+entries in \(\D(B)\). For a basis matrix \(Y\) of independent columns,
+\(Y^*Y\) has full rank by equality of the kernel projections of \(Y\)
+and \(Y^*Y\). The projection is \(Y(Y^*Y)^{-1}Y^*\). The converse
+uses the projection itself as the presenting matrix.
+
+\section{Choosing rational subspaces}\label{sec:round}
+
+Let \(B\) have integral ranks. For a projection subspace \(S\) of
+width \(m\) and \(0<t<1\), consider the function on rational subspaces
+of the same width
+\begin{equation}\label{eq:score}
+  f_{S,t}(L)=\dim(S\cap L)-t\dim L .
+\end{equation}
+The parameter \(t\) will be shared by all the edges. We first prove
+the required one-group assertions. These are the division-ring form
+of the greatest-maximizer and comparison arguments
+in~\cite[\S4]{MD}.
+
+\begin{lemma}\label{lem:greatest}
+There is a greatest maximizer \(P_t^B(S)\) of \eqref{eq:score} under
+inclusion. For a matrix \(D\) over \(\D(B)\) and subspaces \(S,T\)
+of the appropriate widths,
+\begin{equation}\label{eq:comparison}
+ DS\subseteq T\quad\Longrightarrow\quad
+ D P_t^B(S)\subseteq P_t^B(T).
+\end{equation}
+The operation \(P_t^B\) fixes rational spaces, commutes with direct
+sums and is equivariant under group isomorphisms.
+\end{lemma}
+
+\begin{proof}
+Write \(f=f_{S,t}\). Modularity of dimension and
+\((S\cap L)+(S\cap M)\subseteq S\cap(L+M)\) give
+\[
+ f(L+M)+f(L\cap M)\ \ge\ f(L)+f(M).
+\]
+Let the deficit of a candidate be \(\sup f-f(L)\). Among candidates
+of deficit less than \(\varepsilon\), the largest dimension stabilizes
+for small \(\varepsilon>0\), since it is an integer in \([0,m]\).
+Fix such an \(\varepsilon\) and choose \(L\) of this dimension with
+deficit \(\delta<\varepsilon\). If \(M\) has deficit less than
+\(\varepsilon-\delta\), the inequality puts \(L+M\) within the
+original tolerance. Thus \(M\subseteq L\). There are arbitrarily
+good such candidates of the stabilized dimension, all equal to \(L\).
+This proves attainment and shows that \(L\) contains every maximizer.
+
+Now let \(L=P_t^B(S)\), \(M=P_t^B(T)\) and put
+\(L'=L\cap D^{-1}M\), \(M'=M+DL\). We have
+\(\dim L-\dim L'=\dim M'-\dim M\). Modulo \(M\), the map \(D\)
+injects \((S\cap L)/(S\cap L')\) into
+\((T\cap M')/(T\cap M)\). Hence
+\[
+ 0\le f_{S,t}(L)-f_{S,t}(L')
+ \le f_{T,t}(M')-f_{T,t}(M)\le 0 .
+\]
+Greatestness gives \(M'=M\). Apply \eqref{eq:comparison} to coordinate
+inclusions and projections for direct sums. A rational \(S\) attains
+the upper bound \((1-t)\dim S\), and equality forces \(L=S\).
+Isomorphisms preserve scores and inclusions.
+\end{proof}
+
+\begin{lemma}\label{lem:mean}
+The function \(t\mapsto P_t^B(S)\) is constant on the complementary
+intervals of at most \(m\) breakpoints in \((0,1)\). For every
+rational matrix \(D\),
+\begin{equation}\label{eq:mean}
+  \int_0^1\dim P_t^B(S)\,dt=\dim S,\qquad
+  \int_0^1\dim D P_t^B(S)\,dt\le\dim DS .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In each possible dimension \(j\) take the supremum \(\alpha_j\) of
+the overlap \(\dim(S\cap L)\). The optimal value is the maximum of the
+\(m+1\) lines \(\alpha_j-tj\). Its endpoint values are \(\dim S\)
+and zero. On an open interval of linearity the maximizing spaces are
+exactly the candidates attaining the active intercept in its dimension.
+Their greatest member is constant there, of dimension the negative
+slope. Integration gives the first formula. Use
+\eqref{eq:comparison} with \(T=DS\), then the first formula for
+\(T\), to get the second.
+\end{proof}
+
+\begin{definition}\label{def:transport}
+For an inclusion \(H\le B\) of groups with integral ranks, say that
+\emph{rounding commutes with induction} if, for all projection
+subspaces \(S\) over \(H\), all finite widths and all \(0<t<1\),
+\begin{equation}\label{eq:transport}
+    P_t^B(S\up)=\bigl(P_t^H(S)\bigr)\up .
+\end{equation}
+\end{definition}
+
+\begin{lemma}\label{lem:nested}
+Suppose \(H\le B\le W\) and \(W\) has integral ranks. Fix \(S,t\) as
+in Definition~\ref{def:transport}. If the projection onto
+\(P_t^W(S\up)\) has entries in \(\D(H)\), then \eqref{eq:transport}
+holds for this \(S,t\) in \(B\).
+\end{lemma}
+
+\begin{proof}
+After induction to \(W\), the three sets of rational competitors are
+nested and their scores are unchanged. The greatest \(W\)-maximizer
+is available over \(H\) by the projection hypothesis. All three
+maxima therefore agree and the three greatest members coincide.
+Induction is faithful, so the equality holds in \(B\).
+\end{proof}
+
+The next theorem is the step that eliminates the index restriction.
+
+\begin{theorem}[Subgroup compatibility]\label{thm:compat}
+If \(B\) is locally indicable and \(H\le B\) is arbitrary, then
+\(H\) and \(B\) have integral ranks and rounding commutes with
+induction from \(H\) to \(B\).
+\end{theorem}
+
+We first show how this theorem implies the main result. We then prove
+it in Sections~\ref{sec:sym}--\ref{sec:descent}.
+
+\section{A rank minimum on the tree}\label{sec:tree}
+
+We give the analytic argument before assuming any integrality.
+It is important to take the minimum over a joint subspace for all
+coordinates of an edge. Restricting each coordinate separately can
+change the answer.
+
+\subsection{Local matrices and a global operator}
+
+First take a finite connected graph of groups with fundamental group
+\(G\). Orient each geometric edge once. Write \(V_v\) for the vertex
+groups, \(H_e\) for the edge groups and \(j_{e,\pm}\) for the
+injections at the initial and terminal vertices \(v_\pm(e)\).
+Choose a maximal tree and stable letters \(s_e\), equal to \(1\) on
+the tree, with
+\[
+ s_e j_{e,-}(h)s_e^{-1}=j_{e,+}(h).
+\]
+We use the right coset description of the Bass--Serre tree
+\cite[Chapter~I]{Serre}. The lift \(j_{e,-}(H_e)g\) joins the vertices
+\(V_{v_-(e)}g\) and \(V_{v_+(e)}s_e g\). This follows also by
+inverting coset representatives in the left coset description. A
+loop in the quotient has two distinct incidences upstairs.
+
+Let \(u_v\) be an input used only at \(v\), and let \(z_e\) be an
+input of width \(m_e\) shared by the ends of \(e\). All global
+coordinates are copies of \(\ell^2(G)\). Consider an operator \(D\)
+whose row block at \(v\) is
+\begin{equation}\label{eq:local}
+ (D(u,z))_v=A_v u_v+
+  \sum_{v_-(e)=v} B_{e,-}z_e+
+  \sum_{v_+(e)=v} B_{e,+}s_e z_e .
+\end{equation}
+All coefficient blocks belong to the complex group algebra of the
+receiving vertex. Denote by \(D_v\) the local concatenation of these
+blocks, with the stable letters omitted and the two incidences of a
+loop kept separate.
+
+For a projection \(p_e\in M_{m_e}(\N(H_e))\), let \(p_{e,\pm}\)
+be its images over the vertices. Let \(q_v(p)\) be the direct sum of
+the identity on \(u_v\) and these projections at all incidences at
+\(v\), ordered as in \(D_v\). Set
+\begin{equation}\label{eq:cost}
+ \cost(p)=\sum_e(m_e-\vk{H_e}p_e)
+       +\sum_v r_{V_v}\bigl(D_v q_v(p)\bigr).
+\end{equation}
+
+\begin{proposition}[Analytic minimum]\label{prop:minimum}
+For the operator in \eqref{eq:local},
+\begin{equation}\label{eq:minimum}
+ r_G(D)=\min_{(p_e)}\cost(p).
+\end{equation}
+The minimum ranges over one projection over each edge group.
+\end{proposition}
+
+\begin{proof}
+Given \(p\), keep all the private inputs \(u_v\) and restrict each
+\(z_e\) to the image of \(p_{e,-}\up\). Denote the resulting space by
+\(W_p\). Its codimension is the first sum in \eqref{eq:cost}.
+The relation on stable letters gives
+\(s_ep_{e,-}\up s_e^{-1}=p_{e,+}\up\). Thus every output on \(W_p\)
+belongs to the direct sum of the induced local closed ranges of
+\(D_v q_v(p)\). This gives \(r_G(D)\le\cost(p)\).
+
+For equality put \(Z=\ker D\). Take the restrictions of the
+\(z_e\)-coordinates of vectors in \(Z\) to the identity coset
+\(j_{e,-}(H_e)\) and close this space in \(\ell^2(H_e)^{m_e}\).
+It is invariant under right translations by \(H_e\), so is the
+range of a projection \(p_e\) as above. Right \(G\)-invariance makes
+the corresponding space on every lift the translate of this one.
+In particular \(Z\subseteq W_p\), even though different edge
+restrictions of a single kernel vector can be correlated. Rank-nullity
+now gives
+\[
+ r_G(D)=\operatorname{codim}_G W_p+
+          \vk G\overline{D(W_p)}.
+\]
+
+It remains to obtain the full local ranges independently. Fix a lifted
+vertex \(w\). A private input supported there contributes only at \(w\).
+For a lifted edge incident to \(w\), first prescribe the data on that
+edge from a vector \(\xi\in Z\). Remove the open edge from the tree.
+Keep the inputs of \(\xi\) in the component opposite \(w\), together
+with the input on the cut edge. Set all other inputs to zero. This
+restriction still belongs to \(W_p\) because the edge projections act
+separately on lifts. Every equation on the retained component is
+unchanged, and all other equations away from \(w\) have zero input.
+The sole output is the prescribed contribution at \(w\).
+
+Taking limits gives every contribution from the edge restriction
+space. At \(w\) the cosets of each incident edge subgroup partition
+the vertex coset, with translation by \(s_e\) at a terminal incidence.
+Consequently finite sums of these edge data and the private data are
+dense in the full allowed local input, even at infinite valence.
+Boundedness of the local operator puts its closed range, supported
+at \(w\), inside \(\overline{D(W_p)}\). Finite sums over lifted
+vertices are dense in the direct sum of the local ranges. This gives
+the second sum of \eqref{eq:cost} exactly.
+\end{proof}
+
+\begin{example}\label{ex:diag}
+Take a single edge with trivial groups, no private inputs and both
+local rows equal to \([1\ {-1}]\). The diagonal line has cost one.
+The zero space and the full plane both cost two, and each coordinate
+line costs three. Thus the relative positions of the edge coordinates
+matter even for scalar coefficients.
+\end{example}
+
+\subsection{Reducing an arbitrary matrix}
+
+\begin{lemma}\label{lem:cross}
+For any finite matrix \(M\) over \(\C[G]\) there is an operator of
+the form \eqref{eq:local} and an integer \(b\ge 0\) such that
+\begin{equation}\label{eq:walk}
+ r_G(D)=b+r_G(M).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Place the inputs and outputs at one base vertex. Represent each group
+element occurring in \(M\) by a walk from that vertex back to it,
+with vertex factors applied in the order of left action, hence starting
+with the rightmost factor. One can insert paths in the maximal tree
+between successive factors since their stable letters are \(1\).
+
+Use a new coordinate for each occurrence of a crossing. If \(w\) is
+the value computed at the departing vertex, a forward crossing adds
+the row \(z-w=0\) there and makes \(s_ez\) available at the arrival
+vertex. A reverse crossing adds the row \(s_ez-w=0\) and makes
+\(z\) available at the initial vertex. Multiply by the next local
+factor as needed. At the base, sum the final values with their scalar
+coefficients. Grouping the new coordinates by geometric edge gives
+\eqref{eq:local}.
+
+Before grouping, the square auxiliary block in the order of
+introduction is triangular, with diagonal entries \(1\) or \(s_e\).
+Eliminating it leaves \(M\) by substitution. Its size is the required
+integer \(b\).
+\end{proof}
+
+\subsection{A common parameter}
+
+\begin{proposition}\label{prop:glue}
+Suppose the vertex groups have integral ranks and
+\eqref{eq:transport} holds at every incidence. Then the minimum in
+\eqref{eq:minimum} is attained by rational edge spaces. In particular
+\(G\) has integral ranks.
+\end{proposition}
+
+\begin{proof}
+The edge groups have integral ranks by inclusion. Take a minimizing
+family \(p\) in Proposition~\ref{prop:minimum}. For every \(e\), let
+\(p_e(t)\) project onto \(P_t^{H_e}(\im p_e)\), with the \emph{same}
+\(t\) at every edge. By \eqref{eq:transport}, equivariance and the
+direct sum rule, the local input at \(v\) now has range
+\[
+ \im q_v(p(t))=P_t^{V_v}\bigl(\im q_v(p)\bigr).
+\]
+Integrating the first sum in \eqref{eq:cost} gives its original value
+by Lemma~\ref{lem:mean}. Applying the second inequality there to
+each \(D_v\) yields
+\[
+ r_G(D)\ \le\ \int_0^1\cost(p(t))\,dt
+            \ \le\ \cost(p)=r_G(D).
+\]
+The pointwise lower bound is the analytic minimum. Thus equality
+holds almost everywhere, in fact throughout every open interval
+between successive breakpoints. Each new cost is an integer, since
+both the edge spaces and their local images are rational. This proves
+the claim for \(D\), and Lemma~\ref{lem:cross} gives it for \(M\).
+\end{proof}
+
+In algebraic terms the minimum is over right subspaces
+\(L_e\le\D(H_e)^{m_e}\). Charge \(\operatorname{codim}_{\D(H_e)}L_e\)
+once per edge. At a vertex add the dimension over \(\D(V_v)\) of the
+sum of the private image and the images of the incident \(L_e\)
+after extending scalars. Lemma~\ref{lem:division} identifies this
+cost with \eqref{eq:cost}. This formulation will be useful in
+Section~\ref{sec:higman}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Theorem~\ref{thm:compat}]
+A finite-order element fixes a vertex of the Bass--Serre tree, since
+the action is without inversions. The vertex groups are torsion-free.
+For finite graphs Theorem~\ref{thm:compat} applies to each of the two
+injections of every edge, so Proposition~\ref{prop:glue} gives the
+rank assertion. In general, finite connected subgraphs containing the
+base vertex form a directed family. The normal form theorem
+\cite[Chapter~I]{Serre} makes their fundamental groups subgroups of
+\(G\). Each finite matrix uses only finitely many based walks, all
+lying in one such subgraph. Its rank is unchanged by induction.
+\end{proof}
+
+\section{Forcing support by symmetries}\label{sec:sym}
+
+Fix \(H\le B\) with \(B\) locally indicable, and let \(\Omega=B/H\)
+with its left \(B\)-action. Form
+\begin{equation}\label{eq:auxiliary}
+ A=\bigoplus_{\Omega\times\Z_{>0}}\Z,\qquad
+ W=A\rtimes B,\qquad \pi:W\longrightarrow B .
+\end{equation}
+Here \(B\) acts only on the first index and \(\pi\) is the projection.
+Regard \(B\) and \(H\) as subgroups of \(W\) with zero \(A\)-coordinate.
+Write \(a\) for the basis vector at \((H,1)\). Let \(\Sigma\) be the
+group of automorphisms generated by all finitely supported permutations
+of the second index and conjugation by \(a\). Every member fixes \(H\)
+pointwise and acts trivially on \(W/A\).
+
+\begin{lemma}\label{lem:fixed}
+The common fixed ring \(\U(W)^\Sigma\) is \(\U(H)\).
+\end{lemma}
+
+\begin{proof}
+For a fixed bounded convolution the Fourier coefficients are constant
+on each orbit. Any group element with nonzero \(A\)-coordinate has
+infinite orbit under permutations of the second index, since this
+coordinate is finitely supported. Square summability kills all such
+coefficients. For \(g\in B\) we have
+\[
+ (a,1)(0,g)(-a,1)=(a-ga,g).
+\]
+The first coordinate is zero exactly when \(gH=H\). Invariance
+therefore kills the coefficients on \(B\setminus H\) as well. The
+converse follows from pointwise fixation of \(H\). Apply the bounded
+transform to pass to affiliated operators.
+\end{proof}
+
+Suppose for the moment that \(W\) has integral ranks. The projection
+onto \(P_t^W(S\up)\), for \(S\) over \(H\), is fixed entrywise by
+\(\Sigma\) by Lemma~\ref{lem:greatest}. It is rational over \(W\).
+Consequently its entries lie in \(\D(W)\cap\U(H)\). In view of
+Lemma~\ref{lem:nested}, the precise identity needed is
+\begin{equation}\label{eq:target}
+     \D(W)\cap\U(H)=\D(H).
+\end{equation}
+Membership in the left hand side initially gives an expression using
+elements of \(W\). Even for a bounded operator with support in \(H\),
+that expression can involve inverses formed outside \(H\).
+
+The group \(W\) is locally indicable. A nontrivial finitely generated
+subgroup either has nontrivial image in \(B\) or lies in \(A\).
+Thus its rank integrality is also a case of the theorem
+of Jaikin-Zapirain and L\'opez-\'Alvarez~\cite{JL}. We give the
+cyclic calculation and expression induction below to establish both
+this fact and the strict decrease for individual homogeneous terms
+used in \eqref{eq:target}. The latter is needed with coefficients
+over the fixed base \(\D(A)\) throughout.
+
+\section{Skew Laurent expansions and analytic rank}\label{sec:cyclic}
+
+Let \(\phi:Y\twoheadrightarrow\Z\) have kernel \(L\), take
+\(\phi(z)=1\) and set \(\sigma(c)=zcz^{-1}\) on \(\U(L)\). We first
+work without any rank hypothesis on \(L\). Use series
+\(F=\sum_{i\ge i_0}z^i c_i\) with coefficients on the right. The rule
+\begin{equation}\label{eq:skew}
+ (z^i c)(z^j d)=z^{i+j}\sigma^{-j}(c)d
+\end{equation}
+gives finite sums in each degree. A series with invertible leading
+coefficient has an inverse obtained by factoring out its leading
+monomial and expanding the remaining inverse geometrically.
+
+These are formal series. For example, on the unit circle the bounded
+function \(1/(1-2z)\) has Fourier expansion
+\(-\sum_{i\ge1}2^{-i}z^{-i}\), whereas the formal series at zero is
+\(\sum_{i\ge0}2^i z^i\). The following argument compares ranks without
+identifying these two types of coefficients.
+
+\subsection{Truncating products}
+
+For a series matrix \(F\) let \(\nu(F)\) be the largest depth of a
+negative power that occurs, or zero if none occurs. For \(n\ge1\)
+define \(T_n(F)\) by keeping input and output positions \(0,\ldots,n-1\).
+In column \(j\) a term \(z^k c\) contributes \(\sigma^{-j}(c)\)
+to row \(j+k\) if retained. For a finite polynomial this is compression
+in the coordinates \(z^jL\). In general it is a finite matrix over
+\(\U(L)\). Write \(r_n\) for its \(L\)-rank, counting each position
+with weight one.
+
+\begin{lemma}\label{lem:windows}
+For compatible matrices of internal sizes at most \(d\),
+\begin{equation}\label{eq:product}
+ r_n\bigl(T_n(FG)-T_n(F)T_n(G)\bigr)
+       \le d\bigl(\nu(F)+\nu(G)\bigr).
+\end{equation}
+If \(S\) is a finite Laurent polynomial matrix in degrees
+\([-a,b]\) with \(a,b\ge0\), then
+\begin{equation}\label{eq:band}
+ \bigl|r_n(T_n(S))-n r_Y(S)\bigr|\le d(a+b).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In a product, an omitted intermediate position below zero requires
+an input among the first \(\nu(G)\) positions. An omitted position
+at least \(n\) can return only to the last \(\nu(F)\) output positions.
+The two errors factor through spaces of the indicated total dimension.
+
+For \eqref{eq:band} write the finitely many coefficients of \(S\)
+on the left and clear them by one bounded left multiplier in \(\N(L)\)
+invertible over \(\U(L)\). This replaces \(S\) by a bounded operator
+without changing either rank, since on the output coordinates the
+multiplier acts diagonally by conjugates. Use this bounded operator
+first with all outputs from the \(n\) input positions retained.
+
+For a global \(Y\)-equivariant projection \(P\), the compression to
+any \(q\) of the cosets \(z^jL\) has \(L\)-trace \(q\vk Y P\).
+Indeed each diagonal has the same identity coefficient by right
+translation. If a closed \(L\)-subspace in the selected coordinates
+lies in the global range of \(P\), its projection is dominated by
+that compression. Apply this to the global range projection of \(S\).
+All outputs lie in \(n+a+b\) positions, giving upper bound
+\((n+a+b)r_Y(S)\) for the full-output rank. The kernel on the
+chosen inputs is contained in the global kernel. The same trace
+bound for that kernel and rank-nullity give lower bound \(n r_Y(S)\).
+Deleting the rows outside the original interval costs at most
+\(d(a+b)\) in rank, which proves \eqref{eq:band}.
+\end{proof}
+
+\subsection{Rational expressions}
+
+\begin{proposition}\label{prop:analytic}
+Let a scalar rational expression in Laurent polynomials over \(\U(L)\)
+be defined in both \(\U(Y)\) and the formal series ring. Let its two
+values be \(x\) and \(F\), respectively. For a constant \(C\)
+independent of \(n\),
+\begin{equation}\label{eq:uniform}
+    \bigl|n r_Y(x)-r_n(T_n(F))\bigr|\le C .
+\end{equation}
+If \(F=0\), then \(x=0\). If the first nonzero coefficient of \(F\)
+is invertible in \(\U(L)\), then \(x\) is invertible in \(\U(Y)\).
+\end{proposition}
+
+\begin{proof}
+Linearize the expression in both rings as in \eqref{eq:schur}. Put
+\(k=\operatorname{size}(A)\), \(d=k+1\), and let \([-a,b]\) contain
+all degrees of \(S\). In the formal ring take
+\[
+ P=\begin{pmatrix}1&-UA^{-1}\\0&I\end{pmatrix},\qquad
+ Q=\begin{pmatrix}1&0\\A^{-1}V&I\end{pmatrix}.
+\]
+Then \(PSQ=\diag(F,A)\). The two truncations \(T_n(P),T_n(Q)\)
+are invertible by block triangularity. Applying \eqref{eq:product}
+to \(PS\) and \((PS)Q\) bounds the difference between the ranks of
+\(T_n(S)\) and \(T_n(\diag(F,A))\) by
+\(d(\nu(P)+\nu(S)+\nu(PS)+\nu(Q))\). A further application to
+\(AA^{-1}\) bounds \(nk-r_n(T_n(A))\) by \(d(\nu(A)+\nu(A^{-1}))\).
+Now \(r_Y(S)=k+r_Y(x)\), so \eqref{eq:band} gives \eqref{eq:uniform}
+with
+\[
+ C=d\bigl(a+b+\nu(P)+\nu(S)+\nu(PS)+\nu(Q)+\nu(A)+\nu(A^{-1})\bigr).
+\]
+If \(F=0\), dividing by \(n\) and taking the limit gives \(x=0\)
+by faithfulness. If \(F\) starts
+in degree \(j\) with invertible coefficient, select the input positions
+whose \(j\)-shift stays inside the interval and their shifted output
+positions. This submatrix is triangular with invertible diagonal.
+It follows that
+\begin{equation}\label{eq:lead}
+ r_n(T_n(F))\ge\max(0,n-|j|),\qquad
+ n(1-r_Y(x))\le C+|j|.
+\end{equation}
+Letting \(n\) increase gives \(r_Y(x)=1\).
+\end{proof}
+
+\begin{lemma}[Uniqueness at a fixed height]\label{lem:fractions}
+If \(Y\) has integral ranks, then \(\D(Y)\) embeds in the skew series
+division ring over \(\D(L)\) for the chosen \(\phi,z\). Each \(X\in
+\D(Y)\) admits a nonzero finite Laurent polynomial \(r\) over
+\(\D(L)\) such that \(Xr\) is a finite Laurent polynomial.
+\end{lemma}
+
+\begin{proof}
+The polynomial ring \(R\) of finite sums \(\sum z^i c_i\) with
+\(c_i\in\D(L)\) embeds in \(\D(Y)\) by disjoint coset support after
+right clearing. It also embeds in the series division ring by
+\eqref{eq:skew}. Two nonzero polynomials \(p,q\) supported in
+\([-h,h]\) have a common nonzero right multiple. Indeed, for \(n>2h\)
+map pairs \(u,v\) supported in \([0,n-1]\) to \(pu-qv\). This is
+right \(\D(L)\)-linear from dimension \(2n\) to dimension at most
+\(n+2h\), and a nonzero kernel pair has both entries nonzero.
+
+Thus right fractions \(sr^{-1}\) form a division ring in either
+ambient ring. For addition take common right denominators, and for
+multiplication rewrite \(r^{-1}p=u v^{-1}\) using \(ru=pv\) when
+\(p\ne0\). Equality of fractions is tested by common right
+denominators, giving the same test in both embeddings. On the
+affiliated side this division ring is exactly \(\D(Y)\), since
+\(R\subseteq\D(Y)\) and \(R\) contains \(\C[Y]\).
+\end{proof}
+
+\section{Strict descent of homogeneous terms}\label{sec:weight}
+
+Return to \(A\triangleleft W\) in \eqref{eq:auxiliary}. The group
+\(A\) has integral ranks. Indeed every finite collection of its
+elements lies in a finitely generated free abelian subgroup.
+Fourier transformation there identifies a nonzero group algebra
+element with a nonzero Laurent polynomial on a torus. Its zero set
+has measure zero by induction on the number of variables and Fubini's
+theorem. Thus it is invertible as an affiliated operator, the ordinary
+fraction field embeds, and Gaussian elimination gives the assertion.
+
+We now use expressions with leaves \(dg\), where
+\(d\in\D(A)\setminus\{0\}\) and \(g\in W\), and operations of addition,
+multiplication and inversion. An expression is \emph{defined} if every
+specified inverse exists in \(\U(W)\). All elements of \(\D(W)\)
+have such expressions, allowing the empty sum for zero. Empty summands
+can be removed and products with an empty factor replaced by zero.
+Negative signs can be absorbed into scalar factors. We use nonempty
+trees below.
+
+\subsection{Weights}
+
+Induction on rational expression complexity has a precedent in
+Dicks, Herbera and S\'anchez~\cite{DHS} and in
+Jaikin-Zapirain and L\'opez-\'Alvarez~\cite{JL}. Here we need an
+estimate on every single coefficient, even if arbitrarily many
+coefficients occur. We assign a weight to the chosen expression,
+without minimizing over expressions for its value.
+
+Use ordinals below \(\varepsilon_0\), the supremum of the finite
+towers of \(\omega\). Write \(\oplus,\otimes\) for natural sum and
+natural product. In Cantor normal form add and multiply as polynomials
+in \(\omega\) with nonnegative integer coefficients, adding exponents
+in a product by natural sum. This is a recursive definition on finite
+normal forms. It gives associative and commutative operations with
+distributivity. Comparison is by the highest exponent at which
+coefficients differ. In particular natural sum is strictly increasing
+in either variable, and multiplication by a positive weight is
+strictly increasing, since the highest differing term times the
+leading term determines the comparison.
+
+For a leaf the weight is \(1\). The remaining rules are
+\begin{align*}
+ \wt(E+F)&=\wt(E)\oplus\wt(F),&
+ \wt(EF)&=\wt(E)\otimes\wt(F),\\
+ \wt(E^{-1})&=J(\wt(E)),&
+ J(\beta)&=\omega^{\omega^\beta}.
+\end{align*}
+All these operations stay below \(\varepsilon_0\). The function \(J\)
+is strictly increasing and \(J(\beta)>\beta\). Finite natural sums
+and products of ordinals below \(J(\beta)\) remain below it. Indeed
+all exponents are below \(\omega^\beta\), and finite natural sums
+of such exponents are still below \(\omega^\beta\) by their Cantor
+normal forms. Conjugating an expression by an element of \(W\) can be
+done leaf by leaf because \(A\) is normal. This preserves weight, as
+does multiplication on either side by a monomial.
+
+\subsection{Selecting a height}
+
+Associate a nonempty finite label set \(F(E)\subset B\) to the syntax
+of \(E\). At a leaf \(dg\) take \(\{\pi(g)\}\). At sums, products
+and inverses take union, set product and pointwise inversion,
+respectively. These labels need not be the support of a series.
+They are used to find a cyclic quotient in which the expression has
+more than one label height.
+
+\begin{lemma}[Normalization]\label{lem:normalize}
+Put \(F=F(E)\), \(R=\langle FF^{-1}\rangle\le B\). For \(f\in F\)
+and \(w\in W\) with \(\pi(w)=f\), the value \(Ew^{-1}\) has an
+expression of the same weight, with all leaf labels in \(R\) and
+label set \(Ff^{-1}\).
+\end{lemma}
+
+\begin{proof}
+At a leaf the normalized value is in \(\D(A)\). Inductively write
+the children as \(E_i'=E_iw_i^{-1}\) followed by \(w_i\), with
+\(\pi(w_i)=f_i\in F_i=F(E_i)\). For a sum use
+\(\sum_i E_i'(w_iw^{-1})\). Both the child differences and the
+extra labels \(f_i f^{-1}\) lie in \(R\).
+
+For a product choose \(f=f_1f_2\) and \(w_1w_2=w\). Use
+\(E_1'(w_1 E_2'w_1^{-1})\). Holding a label of the second factor
+fixed gives \(F_1F_1^{-1}\subset R\). Holding \(f_1\) fixed gives
+\(f_1F_2F_2^{-1}f_1^{-1}\subset R\).
+For an inverse take \(w_1=w^{-1}\) and use
+\(w_1^{-1}(E_1')^{-1}w_1\). The conjugated difference subgroup is
+contained in \(\langle F_1^{-1}F_1\rangle=R\), since
+\(f_1^{-1}pq^{-1}f_1=(f_1^{-1}p)(q^{-1}f_1)\) for \(p,q\in F_1\).
+Conjugations here act on the leaves. Each rule gives exactly the
+asserted label set and preserves weight and definedness.
+\end{proof}
+
+Let \(Y=\pi^{-1}(R)\). If \(R=1\) the normalized expression is over
+\(\D(A)\). Otherwise the finitely generated group \(R\) maps onto
+\(\Z\) by local indicability. Compose with \(\pi\) on \(Y\) to get
+\(\phi:Y\twoheadrightarrow\Z\). The normalized labels have at least
+two heights, since their differences generate \(R\). Multiplication
+on the right by a group element of \(Y\) translates all heights by
+one constant and preserves this variation. We again use
+\(L=\ker\phi\) and \(\phi(z)=1\).
+
+\subsection{The coefficient estimate}
+
+\begin{proposition}\label{prop:weight}
+The group \(W\) has integral ranks. Moreover, take any \(Y\) and
+height \(\phi\) obtained above. Let a defined expression \(E\) have
+all its group elements in \(Y\) and at least two label heights. In
+the expansion of its value given by Lemma~\ref{lem:fractions}, every
+nonzero homogeneous term \(z^j c_j\) has a defined expression over
+the same base \(\D(A)\) of weight strictly less than \(\wt(E)\).
+\end{proposition}
+
+\begin{proof}
+We first prove, by induction on \(\gamma=\wt(E)\), that every defined
+expression of weight \(\gamma\) in \(W\) has value zero or invertible
+in \(\U(W)\). Normalize by Lemma~\ref{lem:normalize}. The assertion
+for \(R=1\) follows from the division ring \(\D(A)\). Otherwise work
+in \(Y\) at the height just selected. All requested analytic inverses
+exist in \(\U(Y)\) by reflection of invertibility. At this point we
+make no assumption on integrality for \(L\).
+
+Within the induction on \(\gamma\), use structural induction on the
+expression tree. We prove the following assertions for a node \(T\),
+of weight at most \(\gamma\), at this fixed height. Its formal
+evaluation over \(\U(L)\) exists. Every nonzero right coefficient
+\(c_j\) has a defined expression \(C_j\) with group elements in
+\(L\) and base \(\D(A)\). If all labels have one height, only that
+degree can occur. The coefficient expressions may be chosen so that
+\begin{align}
+  \bigoplus_{j\in I}\wt(C_j)&\le\wt(T)
+       &&\text{for finite \(I\subseteq\{j:c_j\ne0\}\),}
+       \label{eq:total}\\
+  \wt(C_j)&<\wt(T)
+       &&\text{if the labels have at least two heights.}
+       \label{eq:strict}
+\end{align}
+In forming these expressions we discard any terms whose coefficient
+vanishes.
+
+\smallskip
+\noindent\emph{Leaves and sums.}
+A leaf of height \(j\) can be written as \(z^j\) times a leaf of
+height zero. At a sum, add coefficient expressions in each degree.
+The total bound follows by addition. To attain the whole weight at
+one degree, both children would have to contribute at that degree
+with their full weights. Each would then have only that label height,
+by the inductive assertions.
+
+\smallskip
+\noindent\emph{Products.}
+For any finite set of output degrees, only finitely many pairs of
+nonzero child coefficients occur, since the series are bounded below.
+Conjugation in \eqref{eq:skew} preserves the weights. If \(I_1,I_2\)
+are the finite sets of child degrees used, the sum of the pair weights
+is bounded by
+\[
+ \left(\bigoplus_{i\in I_1}\wt(C_i^{(1)})\right)
+ \otimes
+ \left(\bigoplus_{j\in I_2}\wt(C_j^{(2)})\right).
+\]
+This proves \eqref{eq:total} by distributivity. For a single output
+degree the pairs form a matching, since \(i+j\) is fixed. Equality
+with the whole product weight requires both child totals to attain
+their bounds and every cross pair to occur, by positivity and strict
+monotonicity. A nonempty matching containing every cross pair has
+only one pair. Each of its coefficients must then attain its child's
+full weight. Both children have a single label height, so the product
+does too. This proves \eqref{eq:strict}.
+
+\smallskip
+\noindent\emph{Inverses.}
+Let the child have weight \(\beta\). Then
+\(\beta<J(\beta)\le\gamma\). If its already constructed series were
+zero, Proposition~\ref{prop:analytic} would make the child analytically
+zero, contradicting definedness of the inverse. The first nonzero
+coefficient has weight at most \(\beta\). The outer induction gives its
+invertibility in \(\U(W)\), hence also in \(\U(L)\). We can therefore
+invert the series.
+
+For a single child height only the inverse of a monomial occurs,
+with coefficient weight at most \(J(\beta)\), allowing the conjugation
+in \eqref{eq:skew}. For varying child heights each individual child
+coefficient has weight strictly below \(\beta\). In particular the
+inverse of the leading coefficient has weight strictly below
+\(J(\beta)\). After extracting the leading monomial, the remainder
+to be expanded geometrically starts in strictly positive degree.
+Each desired coefficient is thus a finite sum of finite products of
+these expressions and their conjugates. Closure below \(J(\beta)\)
+gives a strict bound even for every finite total in this case. This
+completes the structural induction.
+
+\smallskip
+The normalized root has varying heights. If its series is zero, its
+analytic value is zero by Proposition~\ref{prop:analytic}. Otherwise
+its first coefficient has weight below \(\gamma\) by
+\eqref{eq:strict}, hence is invertible by the outer induction.
+Proposition~\ref{prop:analytic} now gives analytic invertibility of
+the root. Undo the normalization. This proves the induction, so
+\(\D(W)\) is a division ring and Lemma~\ref{lem:division} applies.
+
+All subgroups \(Y,L\) now have integral ranks. The structural argument
+at any of the stated heights applies to the original expression in
+\(Y\) with no further normalization. Its coefficients belong to
+\(\D(L)\) by construction, and its formal evaluation agrees with
+Lemma~\ref{lem:fractions} since that embedding respects the expression
+operations. Multiplication by \(z^j\) has weight factor one. Thus
+\eqref{eq:strict} gives the claim for each whole term.
+\end{proof}
+
+\section{Descending a finite denominator}\label{sec:descent}
+
+We prove \eqref{eq:target} for \(W\) from \eqref{eq:auxiliary}.
+The automorphisms in \(\Sigma\) preserve every subgroup of \(W\)
+containing \(A\). This allows us to apply them to a series at a fixed
+height, even though they may change the lift \(z\).
+
+\begin{lemma}\label{lem:term}
+Let \(Y,L,\phi,z\) be as in Section~\ref{sec:weight}. Suppose
+\(X\in\D(Y)\cap\U(H)\) and write its expansion as
+\(\sum_i z^i c_i\) with \(c_i\in\D(L)\). Each \(z^i c_i\) belongs
+to \(\U(H)\). If \(c_i\ne0\), then \(i\in\phi(Y\cap H)\).
+\end{lemma}
+
+\begin{proof}
+For \(\alpha\in\Sigma\) we have \(\phi\alpha=\phi\) on \(Y\) and
+\(\alpha(z)=z\ell\) for some \(\ell\in L\). The induced action on
+series sends the term in degree \(i\) to
+\[
+ z^i\bigl(z^{-i}\alpha(z)^i\bigr)\alpha(c_i).
+\]
+The factor in parentheses belongs to \(L\). This rule respects
+multiplication on monomials, hence on series by finite summation
+in each degree. Its inverse comes from \(\alpha^{-1}\). It agrees
+on fractions with the action on \(\D(Y)\). Since \(X\) is fixed,
+uniqueness in Lemma~\ref{lem:fractions} makes every whole term fixed.
+Apply Lemma~\ref{lem:fixed}. For a nonzero term, the bounded transform
+\(z^i b(c_i)\) has nonempty support contained in both \(z^i L\) and
+\(H\). This proves the height assertion.
+\end{proof}
+
+A series of rational terms need not be rational. We next show how
+a finite denominator already available over \(\D(L)\) supplies
+a denominator with coefficients in the required intersection.
+
+\begin{lemma}\label{lem:denom}
+In Lemma~\ref{lem:term}, suppose in addition that every \(z^i c_i\)
+belongs to \(\D(H)\). Then \(X\in\D(H)\).
+\end{lemma}
+
+\begin{proof}
+If \(\phi(Y\cap H)=0\), only degree zero can occur and we are done.
+Otherwise write \(\phi(Y\cap H)=m\Z\) for \(m>0\) and choose
+\(u\in Y\cap H\) of height \(m\). Put
+\[
+ E_0=\D(L)\cap\D(H),\qquad
+ X=\sum_i u^i b_i,\qquad b_i=u^{-i}z^{mi}c_{mi}.
+\]
+The coefficients belong to \(\D(H)\) by hypothesis and to \(\D(L)\)
+because \(u^{-i}z^{mi}\in L\). Thus they lie in the division ring
+\(E_0\), preserved by \(\tau(c)=ucu^{-1}\) since \(u\) normalizes
+both \(L\) and \(H\).
+
+Choose \(0\ne r\) as in Lemma~\ref{lem:fractions} with \(Xr\) a
+polynomial. Split \(r\) into its degree classes modulo \(m\). Since
+the degrees of \(X\) lie in \(m\Z\), the product with each component
+separately is a polynomial. Choose a nonzero component and multiply
+it on the right by a power of \(z\) to shift its degrees into
+\(m\Z\). This also shifts its finite product. Express the resulting
+denominator as \(r_0=\sum_j u^j d_j\) with \(d_j\in\D(L)\) and only
+finitely many nonzero \(d_j\). In powers of \(u\), the coefficient
+of \(Xr_0\) at \(k\) is
+\begin{equation}\label{eq:rows}
+ y_k=\sum_j \tau^{-j}(b_{k-j})d_j .
+\end{equation}
+The exponent is negative because \(b_{k-j}u^j=u^j\tau^{-j}(b_{k-j})\).
+
+Choose a \emph{left} \(E_0\)-linear map
+\(\lambda:\D(L)\to E_0\) nonzero on one nonzero \(d_j\), by
+including that element in a left basis. Every multiplier on the
+left of \(d_j\) in \eqref{eq:rows} lies in \(E_0\). Applying \(\lambda\)
+to all rows at once gives the series identity
+\[
+  X\underbrace{\left(\sum_j u^j\lambda(d_j)\right)}_{r_1}
+           =\sum_k u^k\lambda(y_k).
+\]
+Only finitely many \(y_k\) are nonzero. Distinct heights give
+\(r_1\ne0\), and both finite polynomials belong to
+\(\D(Y)\cap\D(H)\). The series identity is an identity in \(\D(Y)\)
+by injectivity of the expansion. Right division by \(r_1\) proves
+the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:intersection}
+For every \(H\le B\) with \(B\) locally indicable, the group \(W\)
+in \eqref{eq:auxiliary} satisfies
+\(\D(W)\cap\U(H)=\D(H)\).
+\end{proposition}
+
+\begin{proof}
+Only inclusion into \(\D(H)\) needs proof. Perform a second induction
+on expression weight over \(\D(A)\), now for nonzero
+\(x\in\D(W)\cap\U(H)\). Use Lemma~\ref{lem:normalize} to write
+\(x=yw\) with \(y\in\D(Y)\), \(Y=\pi^{-1}(R)\). The bounded transform
+\(b(x)=b(y)w\) has nonempty support contained in \(H\cap Yw\).
+Take \(h\) in this intersection. Then \(wh^{-1}\in Y\), so
+\[
+  X=xh^{-1}=y(wh^{-1})\ \in\ \D(Y)\cap\U(H).
+\]
+Right multiplication by the monomial \(wh^{-1}\) preserves weight
+and translates the normalized label set. If \(R=1\), then
+\(X\in\U(A)\cap\U(H)=\U(A\cap H)=\C\), which suffices.
+
+For \(R\ne1\), choose the height of Section~\ref{sec:weight}.
+The expression for \(X\) still has varying heights.
+Lemma~\ref{lem:term} places each whole term of its expansion in
+\(\U(H)\). Each nonzero term has an expression of strictly smaller
+weight by Proposition~\ref{prop:weight}, with the original base
+\(\D(A)\). The induction hypothesis puts it in \(\D(H)\).
+Lemma~\ref{lem:denom} gives \(X\in\D(H)\), and hence \(x=Xh\in\D(H)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:compat}]
+By Proposition~\ref{prop:weight}, \(W\) and its subgroups \(B,H\)
+have integral ranks. For any \(S,t\) in Definition~\ref{def:transport},
+the greatest maximizer in \(W\) for \(S\up\) has projection entries
+in \(\D(W)\cap\U(H)\) by Lemma~\ref{lem:fixed} and uniqueness.
+Proposition~\ref{prop:intersection} puts them in \(\D(H)\).
+Lemma~\ref{lem:nested} applied to \(H\le B\le W\) proves
+\eqref{eq:transport}. This completes the proof of
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Higman's four-generator group}\label{sec:higman}
+
+We verify the amalgam used for Higman's group~\cite{Higman} and
+in \cite[Proposition~3.14]{FS}. The argument also displays why both
+edge inclusions have infinite index.
+
+\subsection{The two vertices}
+
+Write
+\[
+ L(x,y)=\langle x,y\mid xyx^{-1}=y^2\rangle,\qquad
+ V(x,y,z)=L(x,y)*_{\langle y\rangle}L(y,z).
+\]
+Here \(L(x,y)\cong\Z[1/2]\rtimes\Z\), where \(x\) acts by dilation
+by \(2\) and \(y\) by translation by \(1\). Indeed the subgroups
+\(\langle x^{-n}yx^n\rangle\), \(n\ge0\), form an increasing chain.
+Their union is normal, and the affine representation is faithful on
+each cyclic subgroup. Every element is a translation from this union
+times a power of \(x\), whose exponent the dilation detects.
+This proves the description. A nontrivial finitely generated subgroup
+either maps onto an infinite cyclic group by the height map or is a
+nonzero finitely generated subgroup of the additive dyadics. The
+latter is cyclic by taking a common denominator. Thus \(L(x,y)\)
+is locally indicable.
+
+The retraction \(\rho:V(x,y,z)\to L(x,y)\) killing \(z\) is injective
+on the amalgamating group. Its kernel acts on the amalgam tree with
+trivial edge stabilizers. Its vertex stabilizers are trivial or lie
+in conjugates of the translation subgroup of \(L(y,z)\). A finitely
+generated subgroup of this kernel is a free product of its vertex
+stabilizers and a free group by the structure theorem for tree actions
+\cite[Chapter~I]{Serre}. Each factor is a retract, hence finitely
+generated. A nontrivial vertex factor maps onto \(\Z\), as does a
+nontrivial free part. Therefore the kernel is locally indicable.
+A nontrivial finitely generated subgroup of \(V(x,y,z)\) either
+has nontrivial image under \(\rho\) or lies in this kernel. Thus
+\(V(x,y,z)\) is locally indicable.
+
+\begin{proof}[Proof of Corollary~\ref{cor:higman}]
+No nonzero power of \(x\) in the first factor or of \(z\) in the
+second belongs to \(\langle y\rangle\), by the height maps and the
+infinite order of the translations. Amalgam normal form makes
+\(F=\langle x,z\rangle\) free of rank two. The given presentation
+of \(H_4\) is consequently the presentation of
+\[
+      V(a,b,c)*_{\langle a,c\rangle}V(c,d,a)
+\]
+with the indicated free subgroups identified by their named generators.
+Both embeddings are injective. Apply Theorem~\ref{thm:main} and
+Corollary~\ref{cor:scalar}.
+\end{proof}
+
+In each vertex \(\rho(F)=\langle x\rangle\) has infinite index in
+\(L(x,y)\), since distinct powers of \(y\) represent distinct cosets.
+Also
+\(\langle x\rangle\cap y\langle x\rangle y^{-1}=1\), as a nonidentity
+dilation about zero cannot fix \(1\). Thus \(F\cap yFy^{-1}\) has
+infinite index in \(F\). Even profinite closedness fails. The square
+root \(y^{-1}zy\) of \(z\) lies outside \(F\), since normal form gives
+\(F\cap L(y,z)=\langle z\rangle\). In a finite image \(z\) has odd
+order, being conjugate to its square. Its conjugate \(y^{-1}zy\)
+has the same odd order and is therefore a power of \(z\) in that
+image.
+
+\subsection{An edge calculation}
+
+The algebraic minimum computes a rank using only the two vertices
+and their common edge. For \(\epsilon\in\C\) put
+\[
+ M_\epsilon=
+ \begin{pmatrix}
+ (1-b)(1-a)&(1-b)(1-c)+\epsilon b\\
+ (1-d)(1-a)&(1-d)(1-c)
+ \end{pmatrix}.
+\]
+Then
+\[
+   r_{H_4}(M_\epsilon)=
+     \begin{cases}
+       1&\text{if }\epsilon=0,\\
+       2&\text{if }\epsilon\ne0 .
+     \end{cases}
+\]
+Indeed take the edge \(F=\langle a,c\rangle\) with width two and no
+private inputs. For \(u,v\in\D(F)\) set \(w=(1-a)u+(1-c)v\).
+At zero the line \(w=0\) has cost one and the matrix is nonzero.
+Neither coordinate line achieves this cost.
+
+For \(\epsilon\ne0\) the first output is \(w+b(\epsilon v-w)\).
+Since \(b\notin F\) by the retraction onto \(L(a,b)\), the cosets
+\(F\) and \(bF\) are disjoint. Right clearing over \(F\) shows that
+vanishing forces \(w=v=0\), hence also \(u=0\). Every edge line thus
+costs at least one in codimension and one in the first local image.
+The zero space costs two. The full space also costs two, since each
+row is nonzero in its own vertex division ring. The minimum is two
+by Proposition~\ref{prop:glue}.
+
+\pdfbookmark[1]{AI disclosure}{ai-disclosure}
+\section*{AI disclosure}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\pdfbookmark[1]{References}{bibliography}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{4pt}
+
+\bibitem{Atiyah}
+M.~F. Atiyah,
+\href{https://www.numdam.org/item/AST_1976__32-33__43_0/}{Elliptic operators, discrete groups and von Neumann algebras},
+\emph{Ast\'erisque} \textbf{32--33} (1976), 43--72.
+
+\bibitem{BH}
+M.~R. Bridson and A. Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature},
+Grundlehren der mathematischen Wissenschaften, vol.~319,
+Springer, Berlin, 1999.
+
+\bibitem{BMM}
+E. Bunina, A. Miasnikov and K. Muliarchyk,
+The strong Atiyah conjecture for torsion-free subgroups of hyperbolic
+groups, preprint (2026), \arxiv{2612.29630}.
+
+\bibitem{DHS}
+W. Dicks, D. Herbera and J. S\'anchez,
+On a theorem of Ian Hughes about division rings of fractions,
+\emph{Comm. Algebra} \textbf{32} (2004), 1127--1149.
+
+\bibitem{FGS}
+S.~P. Fisher, G. Gardam and P. S\'anchez-Peralta,
+Stable finiteness and combination theorems for Hughes-free embeddings,
+preprint (2026), \arxiv{2611.34571}.
+
+\bibitem{FS}
+S.~P. Fisher and P. S\'anchez-Peralta,
+\href{https://doi.org/10.4171/JCA/89}{Division rings for group algebras of virtually compact special groups and \(3\)-manifold groups},
+\emph{J. Comb. Algebra} \textbf{10} (2026), 153--193.
+
+\bibitem{Higman}
+G. Higman,
+\href{https://doi.org/10.1112/jlms/s1-26.1.61}{A finitely generated infinite simple group},
+\emph{J. London Math. Soc.} \textbf{26} (1951), 61--64.
+
+\bibitem{JL}
+A. Jaikin-Zapirain and D. L\'opez-\'Alvarez,
+\href{https://doi.org/10.1007/s00208-019-01926-0}{The strong Atiyah and L\"uck approximation conjectures for one-relator groups},
+\emph{Math. Ann.} \textbf{376} (2020), 1741--1793.
+
+\bibitem{Linnell}
+P.~A. Linnell,
+\href{https://doi.org/10.1515/form.1993.5.561}{Division rings and group von Neumann algebras},
+\emph{Forum Math.} \textbf{5} (1993), 561--576.
+
+\bibitem{Luck}
+W. L\"uck,
+\emph{\(L^2\)-Invariants: Theory and Applications to Geometry and \(K\)-Theory},
+Ergebnisse der Mathematik und ihrer Grenzgebiete, 3.~Folge, vol.~44,
+Springer, Berlin, 2002.
+
+\bibitem{MD}
+N. Mghirbi and S. Douglas,
+The strong Atiyah conjecture and von Neumann ranks for graphs of groups
+with finite-index edge inclusions, preprint, Zenodo (2026),
+\doi{10.5281/zenodo.24381994}.
+
+\bibitem{RT}
+C. Rivas and M. Triestino,
+One-dimensional actions of Higman's group,
+\emph{Discrete Anal.} (2019), Paper No.~20.
+
+\bibitem{SP}
+P. S\'anchez-Peralta,
+\href{https://doi.org/10.1007/s00039-025-00710-4}{Universal localizations, Atiyah conjectures and graphs of groups},
+\emph{Geom. Funct. Anal.} \textbf{35} (2025), 842--876.
+
+\bibitem{Serre}
+J.-P. Serre,
+\emph{Trees}, translated by J. Stillwell, Springer, Berlin, 1980.
+
+\bibitem{WP}
+P. Wu and Q. Peng,
+The strong Atiyah conjecture for ordered amenable quotients and tree
+amalgams, preprint, Zenodo (2026), \doi{10.5281/zenodo.25714341}.
+
+\end{thebibliography}
+\end{document}

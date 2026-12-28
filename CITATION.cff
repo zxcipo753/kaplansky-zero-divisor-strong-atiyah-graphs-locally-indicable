@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint using the reference below."
+type: software
+title: "The complex strong Atiyah conjecture for graphs of locally indicable groups with arbitrary injective edge maps"
+authors:
+  - given-names: Qian
+    email: "qianpeng@student.unimelb.edu.au"
+    family-names: Peng
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+version: 1.0.0
+date-released: 2026-12-28
+preferred-citation:
+  type: article
+  title: "The complex strong Atiyah conjecture for graphs of locally indicable groups with arbitrary injective edge maps"
+  authors:
+    - given-names: Qian
+      family-names: Peng
+    - given-names: Peiwei
+      family-names: Wu
+  year: 2026
+  version: 1.0.0
+  notes: "Preprint"
